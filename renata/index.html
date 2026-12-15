@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma mensagem do Papai Noel para Renata</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #fdf6e3;
+    background:
+      radial-gradient(ellipse at top, rgba(255,200,120,0.18), transparent 60%),
+      linear-gradient(180deg, #3b0d0d 0%, #1e0606 55%, #0f2a1a 100%);
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 28px 16px 40px;
+    overflow-x: hidden;
+  }
+  .neve { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .floco { position: absolute; top: -10px; color: #fff; opacity: .8;
+    animation: cair linear infinite; }
+  @keyframes cair { to { transform: translateY(110vh) rotate(360deg); } }
+  main { position: relative; z-index: 1; width: 100%; max-width: 760px; text-align: center; }
+  .estrela { font-size: 34px; color: #f5c542; text-shadow: 0 0 18px rgba(245,197,66,.8); }
+  h1 { font-size: clamp(24px, 6vw, 40px); font-weight: normal; letter-spacing: .5px; margin: 6px 0 4px; }
+  h1 strong { color: #f5c542; font-weight: bold; }
+  .sub { font-size: clamp(14px, 3.8vw, 18px); opacity: .85; font-style: italic; margin-bottom: 22px; }
+  .moldura {
+    position: relative; border-radius: 14px; overflow: hidden;
+    border: 3px solid #c9a227;
+    box-shadow: 0 0 0 6px #6b1111, 0 12px 40px rgba(0,0,0,.6);
+    background: #000; aspect-ratio: 16 / 9;
+  }
+  video { width: 100%; height: 100%; display: block; background: #000; }
+  .capa {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; cursor: pointer;
+    background: radial-gradient(circle, rgba(60,15,15,.75), rgba(0,0,0,.9));
+    border: none; color: #fdf6e3; font-family: inherit; width: 100%;
+  }
+  .play {
+    width: 84px; height: 84px; border-radius: 50%; background: #b3121b;
+    border: 3px solid #f5c542; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 25px rgba(245,197,66,.6); animation: pulsar 1.8s ease-in-out infinite;
+  }
+  .play::after { content: ""; border-left: 26px solid #fff;
+    border-top: 16px solid transparent; border-bottom: 16px solid transparent; margin-left: 7px; }
+  @keyframes pulsar { 50% { transform: scale(1.08); } }
+  .capa span { font-size: clamp(15px, 4vw, 20px); }
+  .oculto { display: none; }
+  .rodape { margin-top: 26px; font-size: 15px; opacity: .8; line-height: 1.6; }
+  .rodape .ho { color: #f5c542; font-size: 20px; }
+</style>
+</head>
+<body>
+  <div class="neve" id="neve" aria-hidden="true"></div>
+  <main>
+    <div class="estrela">★</div>
+    <h1>Uma mensagem especial para <strong>Renata</strong></h1>
+    <p class="sub">enviada pelo Papai Noel, direto de uma praia muito especial</p>
+
+    <div class="moldura">
+      <video id="video" controls playsinline preload="metadata">
+        <source src="video.mp4" type="video/mp4">
+        Seu navegador não conseguiu abrir o vídeo.
+      </video>
+      <button class="capa" id="capa" aria-label="Assistir à mensagem do Papai Noel">
+        <div class="play"></div>
+        <span>Toque para ouvir o Papai Noel</span>
+      </button>
+    </div>
+
+    <p class="rodape"><span class="ho">Ho, ho, ho!</span><br>Feliz Natal!</p>
+  </main>
+
+<script>
+  const video = document.getElementById('video');
+  const capa = document.getElementById('capa');
+  capa.addEventListener('click', () => {
+    capa.classList.add('oculto');
+    video.play().catch(() => {});
+  });
+  video.addEventListener('play', () => capa.classList.add('oculto'));
+
+  const neve = document.getElementById('neve');
+  for (let i = 0; i < 35; i++) {
+    const f = document.createElement('div');
+    f.className = 'floco';
+    f.textContent = '❄';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (8 + Math.random() * 14) + 'px';
+    f.style.animationDuration = (8 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 15) + 's';
+    neve.appendChild(f);
+  }
+</script>
+</body>
+</html>
